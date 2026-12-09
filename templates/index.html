@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Quotes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg bg-a"></div>
+  <div class="bg bg-b"></div>
+  <div class="shade"></div>
+
+  <header>
+    <div class="brand">&#10077; Daily Quotes</div>
+    <button id="open-favs" class="pill" aria-label="Show saved quotes">&#9829; Saved <span id="fav-count">0</span></button>
+  </header>
+
+  <main>
+    <nav class="chips" id="chips" aria-label="Quote category">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="motivation">Motivation</button>
+      <button class="chip" data-cat="success">Success</button>
+      <button class="chip" data-cat="life">Life</button>
+      <button class="chip" data-cat="wisdom">Wisdom</button>
+    </nav>
+
+    <section class="card" id="card">
+      <p class="quote" id="quote-text">Loading&hellip;</p>
+      <p class="author" id="quote-author"></p>
+      <div class="actions">
+        <button id="btn-like" class="icon" title="Save this quote" aria-label="Save quote">&#9825;</button>
+        <button id="btn-copy" class="icon" title="Copy" aria-label="Copy quote">&#10064;</button>
+        <button id="btn-share" class="icon" title="Share" aria-label="Share quote">&#10548;</button>
+        <button id="btn-auto" class="icon" title="Auto-change every 8 seconds" aria-label="Toggle auto change">&#9654;</button>
+      </div>
+    </section>
+
+    <button id="btn-new" class="primary">New quote &#8635;</button>
+    <p class="hint">Tip: press <kbd>Space</kbd> for a new quote</p>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Saved quotes</h2>
+      <button id="close-favs" class="icon" aria-label="Close">&times;</button>
+    </div>
+    <ul id="fav-list"></ul>
+    <p id="fav-empty" class="empty">Nothing saved yet. Tap the heart on a quote you like.</p>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
